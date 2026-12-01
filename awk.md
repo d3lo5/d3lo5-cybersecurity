@@ -397,3 +397,35 @@ The second part specifically asks for a solution using variables initialized in 
 ---
 
 **Author's note:** This is a practical learning record. It distinguishes concepts studied, commands attempted, and steps that still need to be completed. The TryHackMe exercise remains in progress until the file is located and the output is tested.
+
+11/30/2026
+
+## Exercise 1: print `name:number` from the task file
+
+**Goal:** from a 4-column, space-separated file, print the first and
+fourth fields joined by a colon.
+
+**What worked:** `{print $1,$4}`, plus a `BEGIN` block that sets `OFS`
+(output field separator). awk splits each line on whitespace, so
+`$1` is the first word and `$4` is the fourth. The comma in `print`
+inserts `OFS` between the two. Without `OFS` the default is a space.
+
+**Why I got stuck (and what fixed it):**
+- I ran awk against `awk.md`, which is the notes file for this
+  repository, not the task data. The TryHackMe download was
+  `awk_1611727975315.txt`.
+- I also mistyped the name (`awk.mda`, `awh.md`). Linux does not guess.
+- `ls -la` showed the real names and sizes: 189 bytes for the task
+  file vs 11 KB for the notes. A 6-line file cannot be 11 KB.
+- Reading the filename from `ls` (or using Tab completion) removes
+  this whole class of error.
+
+**Lessons:**
+1. `pwd` and `ls -la` before debugging anything. "No such file or
+   directory" usually means wrong folder or wrong name.
+2. WSL2 mounts Windows drives under `/mnt/c/`.
+3. Build awk commands in steps: `{print $1}` first, add the next
+   column, then add `BEGIN`.
+
+*Exercise 2 (single-line output) is in progress. I left out the exact
+commands so the room's answers are not published.*
