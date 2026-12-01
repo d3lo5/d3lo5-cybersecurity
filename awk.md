@@ -409,10 +409,13 @@ fourth fields joined by a colon.
 (output field separator). awk splits each line on whitespace, so
 `$1` is the first word and `$4` is the fourth. The comma in `print`
 inserts `OFS` between the two. Without `OFS` the default is a space.
+Without the `BEGIN` block, `{print $1,$4}` prints the two fields
+separated by a space (`ippsec 34024`). The separator is the only thing
+`OFS` changes.
 
 **Why I got stuck (and what fixed it):**
-- I ran awk against `awk.md`, which is the notes file for this
-  repository, not the task data. The TryHackMe download was
+- I used the wrong filename. `awk.md` is my notes file for this repo,
+  not the task data. The TryHackMe download was
   `awk_1611727975315.txt`.
 - I also mistyped the name (`awk.mda`, `awh.md`). Linux does not guess.
 - `ls -la` showed the real names and sizes: 189 bytes for the task
@@ -427,5 +430,5 @@ inserts `OFS` between the two. Without `OFS` the default is a space.
 3. Build awk commands in steps: `{print $1}` first, add the next
    column, then add `BEGIN`.
 
-*Exercise 2 (single-line output) is in progress. I left out the exact
-commands so the room's answers are not published.*
+*Exercise 2 is in progress. I'm not posting full answers to the room's
+questions.*
